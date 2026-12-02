@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An interactive visualization of how personal data can flow from apps to the people and services that access it."
+    />
+    <title>DataLeak</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+        <section class="simulator" aria-labelledby="simulator-heading">
+          <div class="simulator-header">
+            <h2 class="visually-hidden" id="simulator-heading">Data flow dashboard</h2>
+            <div class="control-buttons">
+              <button class="reset-button" id="reset-button" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4.2 7.1A6.2 6.2 0 1 1 3.8 11" />
+                  <path d="M4.2 3.8v3.7h3.7" />
+                </svg>
+                Reset
+              </button>
+              <button class="play-button" id="play-button" type="button" aria-pressed="false">
+                <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m7 4.5 9 5.5-9 5.5z" />
+                </svg>
+                <span id="play-label">Play</span>
+              </button>
+            </div>
+            <div class="privacy-score">
+              <span class="score-label">PRIVACY LEVEL</span>
+              <div class="score-levels" id="score-levels" role="img" aria-label="Privacy score: low">
+                <span id="score-low" class="is-current">Low</span>
+                <span id="score-medium">Medium</span>
+                <span id="score-high">High</span>
+              </div>
+            </div>
+            <div class="settings-count" aria-live="polite">
+              <strong id="enabled-count">5</strong>
+              <span>/ 7 SETTINGS ON</span>
+            </div>
+          </div>
+
+          <div class="diagram-layout">
+            <div class="diagram-label-rail" role="group" aria-label="Flowchart section labels">
+              <span>Inputs</span>
+              <span>Privacy<br />settings</span>
+              <span>Accessors</span>
+            </div>
+            <div class="diagram-scroll">
+              <svg
+                id="flow-diagram"
+                class="flow-diagram"
+                viewBox="0 0 1200 650"
+                role="group"
+                aria-labelledby="diagram-title diagram-description"
+              >
+              <title id="diagram-title">Interactive personal data flow diagram</title>
+              <desc id="diagram-description">
+                Three data inputs connect to seven toggleable privacy settings and four accessors.
+                Hover over or focus User location for map to choose no users, selected users, or all users. Account
+                privacy routes to all users when on and selected users when off. Click a setting, then press Play flow.
+              </desc>
+              <defs>
+                <linearGradient id="water-gradient" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#74d8da" />
+                  <stop offset="1" stop-color="#35abb7" />
+                </linearGradient>
+                <filter id="water-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <rect class="diagram-background" x="0" y="0" width="1200" height="650" rx="18" />
+              <path class="row-divider" d="M34 172H1166M34 393H1166" />
+              <g class="route-layer" aria-hidden="true">
+                <path class="route route-input" id="route-loggedInLocations-input" d="M150 129 C150 162 265 162 265 218" />
+                <path class="route route-output" id="route-loggedInLocations-output" d="M265 305 L265 323 C265 378 215 423 180 463 L150 493" />
+                <path class="route route-input" id="route-mapLocation-input" d="M150 129 C150 162 430 162 430 218" />
+                <path class="route route-output" id="route-mapLocation-output" d="M430 305 L430 323 C430 378 520 403 620 453 L750 493" />
+                <path class="route route-input" id="route-contacts-input" d="M150 129 C150 162 100 162 100 218" />
+                <path class="route route-output" id="route-contacts-output" d="M100 305 L100 323 C100 378 115 423 140 463 L150 493" />
+                <path class="route route-input" id="route-accountPrivacy-input" d="M600 129 C600 162 595 162 595 218" />
+                <path class="route route-output" id="route-accountPrivacy-output" d="M595 305 L595 323 C595 383 515 413 480 463 L450 493" />
+                <path class="route route-input" id="route-connectedApps-input" d="M600 129 C600 162 760 162 760 218" />
+                <path class="route route-output" id="route-connectedApps-output" d="M760 305 L760 323 C760 383 935 413 980 463 L1050 493" />
+                <path class="route route-input" id="route-searchHistory-input" d="M1050 129 C1050 162 925 162 925 218" />
+                <path class="route route-output" id="route-searchHistory-output" d="M925 305 L925 323 C925 383 500 413 300 458 L150 493" />
+                <path class="route route-input" id="route-adPreferences-input" d="M1050 129 C1050 162 1090 162 1090 218" />
+                <path class="route route-output" id="route-adPreferences-output" d="M1090 305 L1090 323 C1090 383 1080 448 1050 493" />
+                <path class="stream" id="stream-input-loggedInLocations" d="M150 129 C150 162 265 162 265 213" />
+                <path class="stream" id="stream-output-loggedInLocations" d="M265 305 L265 323 C265 378 215 423 180 463 L150 493" />
+                <path class="stream" id="stream-input-mapLocation" d="M150 129 C150 162 430 162 430 213" />
+                <path class="stream" id="stream-output-mapLocation" d="M430 305 L430 323 C430 378 520 403 620 453 L750 493" />
+                <path class="stream" id="stream-input-contacts" d="M150 129 C150 162 100 162 100 213" />
+                <path class="stream" id="stream-output-contacts" d="M100 305 L100 323 C100 378 115 423 140 463 L150 493" />
+                <path class="stream" id="stream-input-accountPrivacy" d="M600 129 C600 162 595 162 595 213" />
+                <path class="stream" id="stream-output-accountPrivacy" d="M595 305 L595 323 C595 383 685 413 720 463 L750 493" />
+                <path class="stream" id="stream-input-connectedApps" d="M600 129 C600 162 760 162 760 213" />
+                <path class="stream" id="stream-output-connectedApps" d="M760 305 L760 323 C760 383 935 413 980 463 L1050 493" />
+                <path class="stream" id="stream-input-searchHistory" d="M1050 129 C1050 162 925 162 925 213" />
+                <path class="stream" id="stream-output-searchHistory" d="M925 305 L925 323 C925 383 500 413 300 458 L150 493" />
+                <path class="stream" id="stream-input-adPreferences" d="M1050 129 C1050 162 1090 162 1090 213" />
+                <path class="stream" id="stream-output-adPreferences" d="M1090 305 L1090 323 C1090 383 1080 448 1050 493" />
+              </g>
+              
+              <g class="input-node" transform="translate(0 -26)">
+                <rect x="64" y="76" width="172" height="80" rx="14" />
+                <circle class="node-icon" cx="91" cy="106" r="12" />
+                <path class="device-icon" d="M87 100h8v13h-8zM89 116h4" />
+                <text x="114" y="117">Device information</text>
+              </g>
+              <g class="input-node" transform="translate(-150 -26)">
+                <rect x="664" y="76" width="172" height="80" rx="14" />
+                <circle class="node-icon" cx="691" cy="106" r="12" />
+                <path class="app-icon" d="M686 102h10M686 107h10M686 112h7" />
+                <text x="714" y="117">User content</text>
+              </g>
+              <g class="input-node" transform="translate(0 -26)">
+                <rect x="964" y="76" width="172" height="80" rx="14" />
+                <circle class="node-icon" cx="991" cy="106" r="12" />
+                <path class="activity-icon" d="M984 107h4l3-6 4 12 3-6h4" />
+                <text x="1014" y="117">User activity</text>
+              </g>
+
+              <g class="setting-with-popover" transform="translate(330 -62)">
+                <g class="setting-node is-locked" data-setting="mapLocation" role="group" tabindex="0" aria-label="User location for map. Use the popup switches to choose recipients.">
+                <rect class="setting-card" x="37" y="275" width="126" height="92" rx="14" />
+                <path class="pin-icon" d="M100 314s-8-8-8-13a8 8 0 1 1 16 0c0 5-8 13-8 13Zm0-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                <text class="setting-name" x="100" y="351">User location for map</text>
+                <g class="lock-indicator" transform="translate(149 286)">
+                  <circle cx="0" cy="0" r="11" />
+                  <path class="lock-body lock-closed" d="M-4 -1v-2a4 4 0 0 1 8 0v2m-9 0h10v8h-10z" />
+                  <path class="lock-body lock-open" d="M-4 -1v-2a4 4 0 0 1 7-2.5m-7 4.5h10v8h-10z" />
+                  </g>
+                </g>
+                <g class="audience-popover" data-audience-setting="mapLocation" role="group" aria-label="User location for map recipient settings">
+                  <rect class="popover-surface" x="10" y="365" width="180" height="143" rx="12" />
+                  <g class="audience-option is-selected" data-audience="none" role="switch" tabindex="0" aria-checked="true" aria-label="No users, on.">
+                    <rect class="audience-option-card" x="34" y="378" width="132" height="30" rx="15" />
+                    <text x="46" y="397">No users</text>
+                    <g class="audience-switch" transform="translate(150 393)" aria-hidden="true">
+                      <rect class="audience-switch-track" x="-14" y="-8" width="28" height="16" rx="8" />
+                      <circle class="audience-switch-thumb" cx="0" cy="0" r="5" />
+                    </g>
+                  </g>
+                  <g class="audience-option" data-audience="selected" role="switch" tabindex="0" aria-checked="false" aria-label="Selected users, off.">
+                    <rect class="audience-option-card" x="34" y="414" width="132" height="30" rx="15" />
+                    <text x="46" y="433">Select users</text>
+                    <g class="audience-switch" transform="translate(150 429)" aria-hidden="true">
+                      <rect class="audience-switch-track" x="-14" y="-8" width="28" height="16" rx="8" />
+                      <circle class="audience-switch-thumb" cx="0" cy="0" r="5" />
+                    </g>
+                  </g>
+                  <g class="audience-option" data-audience="all" role="switch" tabindex="0" aria-checked="false" aria-label="All users, off.">
+                    <rect class="audience-option-card" x="34" y="450" width="132" height="30" rx="15" />
+                    <text x="46" y="469">  All users</text>
+                    <g class="audience-switch" transform="translate(150 465)" aria-hidden="true">
+                      <rect class="audience-switch-track" x="-14" y="-8" width="28" height="16" rx="8" />
+                      <circle class="audience-switch-thumb" cx="0" cy="0" r="5" />
+                    </g>
+                  </g>
+                  <text class="map-settings-path" x="100" y="496">settings &gt; story, live, &amp; location</text>
+                </g>
+              </g>
+              <g class="setting-node is-open" transform="translate(330 -62)" data-setting="accountPrivacy" role="button" tabindex="0" aria-pressed="true" aria-label="Account privacy, unlocked. Sharing with all users. Click to lock." aria-describedby="tooltip-account-privacy">
+                <rect class="setting-card" x="202" y="275" width="126" height="92" rx="14" />
+                <circle class="people-icon" cx="260" cy="302" r="4" />
+                <circle class="people-icon" cx="270" cy="302" r="4" />
+                <path class="people-icon" d="M252 314c1-5 4-7 8-7s7 2 8 7m-2-7c4 0 6 2 7 6" />
+                <text class="setting-name" x="265" y="351">Account privacy</text>
+                <g class="setting-dropdown" id="tooltip-account-privacy" role="tooltip">
+                  <rect class="setting-dropdown-surface" x="175" y="374" width="180" height="68" rx="8" />
+                  <foreignObject x="175" y="374" width="180" height="68">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; toggle private account</div>
+                  </foreignObject>
+                </g>
+                <g class="lock-indicator" transform="translate(314 286)">
+                  <circle cx="0" cy="0" r="11" />
+                  <path class="lock-body lock-closed" d="M-4 -1v-2a4 4 0 0 1 8 0v2m-9 0h10v8h-10z" />
+                  <path class="lock-body lock-open" d="M-4 -1v-2a4 4 0 0 1 7-2.5m-7 4.5h10v8h-10z" />
+                </g>
+              </g>
+              <g class="setting-node is-open" transform="translate(330 -62)" data-setting="connectedApps" role="button" tabindex="0" aria-pressed="true" aria-label="Connected across apps, unlocked. Click to lock." aria-describedby="tooltip-connected-apps">
+                <rect class="setting-card" x="367" y="275" width="126" height="92" rx="14" />
+                <circle class="people-icon" cx="425" cy="301" r="4" />
+                <circle class="people-icon" cx="435" cy="301" r="4" />
+                <path class="people-icon" d="M417 314c1-5 4-7 8-7s7 2 8 7m-2-7c4 0 6 2 7 6" />
+                <text class="setting-name" x="430" y="351">Connected across apps</text>
+                <g class="setting-dropdown" id="tooltip-connected-apps" role="tooltip">
+                  <rect class="setting-dropdown-surface" x="340" y="374" width="180" height="68" rx="8" />
+                  <foreignObject x="340" y="374" width="180" height="68">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta settings &gt; external accounts</div>
+                  </foreignObject>
+                </g>
+                <g class="lock-indicator" transform="translate(479 286)">
+                  <circle cx="0" cy="0" r="11" />
+                  <path class="lock-body lock-closed" d="M-4 -1v-2a4 4 0 0 1 8 0v2m-9 0h10v8h-10z" />
+                  <path class="lock-body lock-open" d="M-4 -1v-2a4 4 0 0 1 7-2.5m-7 4.5h10v8h-10z" />
+                </g>
+              </g>
+              <g class="setting-node is-open" transform="translate(330 -62)" data-setting="searchHistory" role="button" tabindex="0" aria-pressed="true" aria-label="Search history, unlocked. Click to lock." aria-describedby="tooltip-search-history">
+                <rect class="setting-card" x="532" y="275" width="126" height="92" rx="14" />
+                <circle class="search-icon" cx="592" cy="302" r="7" />
+                <path class="search-icon" d="m597 307 6 6" />
+                <text class="setting-name" x="595" y="351">Search history</text>
+                <g class="setting-dropdown" id="tooltip-search-history" role="tooltip">
+                  <rect class="setting-dropdown-surface" x="505" y="374" width="180" height="68" rx="8" />
+                  <foreignObject x="505" y="374" width="180" height="68">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta settings &gt; search history &gt; keep searches for...</div>
+                  </foreignObject>
+                </g>
+                <g class="lock-indicator" transform="translate(644 286)">
+                  <circle cx="0" cy="0" r="11" />
+                  <path class="lock-body lock-closed" d="M-4 -1v-2a4 4 0 0 1 8 0v2m-9 0h10v8h-10z" />
+                  <path class="lock-body lock-open" d="M-4 -1v-2a4 4 0 0 1 7-2.5m-7 4.5h10v8h-10z" />
+                </g>
+              </g>
+              <g class="setting-node is-locked" transform="translate(-660 -62)" data-setting="contacts" role="button" tabindex="0" aria-pressed="false" aria-label="Contacts, locked. Click to unlock." aria-describedby="tooltip-contact-syncing">
+                <rect class="setting-card" x="697" y="275" width="126" height="92" rx="14" />
+                <circle class="contact-icon" cx="760" cy="301" r="5" />
+                <path class="contact-icon" d="M750 316c1-6 4-9 10-9s9 3 10 9" />
+                <text class="setting-name" x="760" y="351">Contact syncing</text>
+                <g class="setting-dropdown" id="tooltip-contact-syncing" role="tooltip">
+                  <rect class="setting-dropdown-surface" x="670" y="374" width="180" height="68" rx="8" />
+                  <foreignObject x="670" y="374" width="180" height="68">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta settings &gt; contact syncing</div>
+                  </foreignObject>
+                </g>
+                <g class="lock-indicator" transform="translate(809 286)">
+                  <circle cx="0" cy="0" r="11" />
+                  <path class="lock-body lock-closed" d="M-4 -1v-2a4 4 0 0 1 8 0v2m-9 0h10v8h-10z" />
+                  <path class="lock-body lock-open" d="M-4 -1v-2a4 4 0 0 1 7-2.5m-7 4.5h10v8h-10z" />
+                </g>
+              </g>
+              <g class="setting-node is-open" transform="translate(165 -62)" data-setting="adPreferences" role="button" tabindex="0" aria-pressed="true" aria-label="Ad preferences, unlocked. Click to lock." aria-describedby="tooltip-ad-preferences">
+                <rect class="setting-card" x="862" y="275" width="126" height="92" rx="14" />
+                <path class="ad-icon" d="M916 300h12v10h-12zM919 310l-2 5m8-5 2 5m-8-11h4m-4 3h7" />
+                <text class="setting-name" x="925" y="351">Ad preferences</text>
+                <g class="setting-dropdown" id="tooltip-ad-preferences" role="tooltip">
+                  <rect class="setting-dropdown-surface" x="835" y="374" width="180" height="68" rx="8" />
+                  <foreignObject x="835" y="374" width="180" height="68">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage ad settings &gt; manage info</div>
+                  </foreignObject>
+                </g>
+                <g class="lock-indicator" transform="translate(974 286)">
+                  <circle cx="0" cy="0" r="11" />
+                  <path class="lock-body lock-closed" d="M-4 -1v-2a4 4 0 0 1 8 0v2m-9 0h10v8h-10z" />
+                  <path class="lock-body lock-open" d="M-4 -1v-2a4 4 0 0 1 7-2.5m-7 4.5h10v8h-10z" />
+                </g>
+              </g>
+              <g class="setting-node is-open" transform="translate(-825 -62)" data-setting="loggedInLocations" role="group" aria-label="Logged-in locations, always unlocked." aria-describedby="tooltip-logged-in-locations">
+                <rect class="setting-card" x="1027" y="275" width="126" height="92" rx="14" />
+                <path class="pin-icon" d="M1090 314s-8-8-8-13a8 8 0 1 1 16 0c0 5-8 13-8 13Zm0-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+                <text class="setting-name" x="1090" y="351">Logged-in locations</text>
+                <g class="setting-dropdown" id="tooltip-logged-in-locations" role="tooltip">
+                  <rect class="setting-dropdown-surface" x="1000" y="374" width="180" height="68" rx="8" />
+                  <foreignObject x="1000" y="374" width="180" height="68">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta account settings &gt; where you're logged in</div>
+                  </foreignObject>
+                </g>
+                <g class="lock-indicator" transform="translate(1139 286)">
+                  <circle cx="0" cy="0" r="11" />
+                  <path class="lock-body lock-closed" d="M-4 -1v-2a4 4 0 0 1 8 0v2m-9 0h10v8h-10z" />
+                  <path class="lock-body lock-open" d="M-4 -1v-2a4 4 0 0 1 7-2.5m-7 4.5h10v8h-10z" />
+                </g>
+              </g>
+
+              <g class="accessor-node" data-accessor="selected-users" transform="translate(600 -22)">
+                <rect x="66" y="515" width="168" height="75" rx="14" />
+                <text x="110" y="556">Select users</text>
+              </g>
+              <g class="accessor-node" data-accessor="all-users" transform="translate(0 -22)">
+                <rect x="366" y="515" width="168" height="75" rx="14" />
+                <text x="419" y="556">All users</text>
+              </g>
+              <g class="accessor-node" data-accessor="third-parties" transform="translate(300 -22)">
+                <rect x="666" y="515" width="168" height="75" rx="14" />
+                <text x="710" y="556">Third parties</text>
+              </g>
+              <g class="accessor-node" data-accessor="platform" transform="translate(-900 -22)">
+                <rect x="966" y="515" width="168" height="75" rx="14" />
+                <text x="1019" y="556">Platform</text>
+              </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+    </main>
+  </body>
+</html>
