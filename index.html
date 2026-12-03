@@ -3,17 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="An interactive visualization of how personal data can flow from apps to the people and services that access it."
-    />
     <title>DataLeak</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
     <main>
-        <section class="simulator" aria-labelledby="simulator-heading">
+      <p>hi</p>
+      <section class="simulator" aria-labelledby="simulator-heading">
           <div class="simulator-header">
             <h2 class="visually-hidden" id="simulator-heading">Data flow dashboard</h2>
             <div class="control-buttons">
@@ -55,7 +52,7 @@
               <svg
                 id="flow-diagram"
                 class="flow-diagram"
-                viewBox="0 0 1200 650"
+                viewBox="0 0 1200 600"
                 role="group"
                 aria-labelledby="diagram-title diagram-description"
               >
@@ -170,16 +167,16 @@
                   <text class="map-settings-path" x="100" y="496">settings &gt; story, live, &amp; location</text>
                 </g>
               </g>
-              <g class="setting-node is-open" transform="translate(330 -62)" data-setting="accountPrivacy" role="button" tabindex="0" aria-pressed="true" aria-label="Account privacy, unlocked. Sharing with all users. Click to lock." aria-describedby="tooltip-account-privacy">
+              <g class="setting-node is-open" transform="translate(330 -62)" data-setting="accountPrivacy" role="button" tabindex="0" aria-pressed="true" aria-label="Profile privacy, unlocked. Sharing with all users. Click to lock." aria-describedby="tooltip-account-privacy">
                 <rect class="setting-card" x="202" y="275" width="126" height="92" rx="14" />
                 <circle class="people-icon" cx="260" cy="302" r="4" />
                 <circle class="people-icon" cx="270" cy="302" r="4" />
                 <path class="people-icon" d="M252 314c1-5 4-7 8-7s7 2 8 7m-2-7c4 0 6 2 7 6" />
-                <text class="setting-name" x="265" y="351">Account privacy</text>
+                <text class="setting-name" x="265" y="351">Profile privacy</text>
                 <g class="setting-dropdown" id="tooltip-account-privacy" role="tooltip">
                   <rect class="setting-dropdown-surface" x="175" y="374" width="180" height="68" rx="8" />
                   <foreignObject x="175" y="374" width="180" height="68">
-                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; toggle private account</div>
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; profile privacy</div>
                   </foreignObject>
                 </g>
                 <g class="lock-indicator" transform="translate(314 286)">
@@ -197,7 +194,7 @@
                 <g class="setting-dropdown" id="tooltip-connected-apps" role="tooltip">
                   <rect class="setting-dropdown-surface" x="340" y="374" width="180" height="68" rx="8" />
                   <foreignObject x="340" y="374" width="180" height="68">
-                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta settings &gt; external accounts</div>
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; privacy center &gt; review settings &gt; manage meta settings &gt; external accounts</div>
                   </foreignObject>
                 </g>
                 <g class="lock-indicator" transform="translate(479 286)">
@@ -214,7 +211,7 @@
                 <g class="setting-dropdown" id="tooltip-search-history" role="tooltip">
                   <rect class="setting-dropdown-surface" x="505" y="374" width="180" height="68" rx="8" />
                   <foreignObject x="505" y="374" width="180" height="68">
-                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta settings &gt; search history &gt; keep searches for...</div>
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; privacy center &gt; review settings &gt; manage meta settings &gt; search history &gt; keep searches for...</div>
                   </foreignObject>
                 </g>
                 <g class="lock-indicator" transform="translate(644 286)">
@@ -231,7 +228,7 @@
                 <g class="setting-dropdown" id="tooltip-contact-syncing" role="tooltip">
                   <rect class="setting-dropdown-surface" x="670" y="374" width="180" height="68" rx="8" />
                   <foreignObject x="670" y="374" width="180" height="68">
-                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta settings &gt; contact syncing</div>
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; privacy center &gt; review settings &gt; manage meta settings &gt; contact syncing</div>
                   </foreignObject>
                 </g>
                 <g class="lock-indicator" transform="translate(809 286)">
@@ -247,7 +244,7 @@
                 <g class="setting-dropdown" id="tooltip-ad-preferences" role="tooltip">
                   <rect class="setting-dropdown-surface" x="835" y="374" width="180" height="68" rx="8" />
                   <foreignObject x="835" y="374" width="180" height="68">
-                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage ad settings &gt; manage info</div>
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; privacy center &gt; review settings &gt; manage ad settings &gt; manage info</div>
                   </foreignObject>
                 </g>
                 <g class="lock-indicator" transform="translate(974 286)">
@@ -263,7 +260,7 @@
                 <g class="setting-dropdown" id="tooltip-logged-in-locations" role="tooltip">
                   <rect class="setting-dropdown-surface" x="1000" y="374" width="180" height="68" rx="8" />
                   <foreignObject x="1000" y="374" width="180" height="68">
-                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">privacy center &gt; review settings &gt; manage meta account settings &gt; where you're logged in</div>
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="setting-dropdown-content">settings &gt; privacy center &gt; review settings &gt; manage meta account settings &gt; where you're logged in</div>
                   </foreignObject>
                 </g>
                 <g class="lock-indicator" transform="translate(1139 286)">
@@ -292,7 +289,7 @@
               </svg>
             </div>
           </div>
-        </section>
+      </section>
     </main>
   </body>
 </html>
