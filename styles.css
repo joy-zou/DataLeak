@@ -42,7 +42,22 @@ button {
 }
 
 .intro-section {
-  padding: 28px 0 21px;
+  padding: 36px 24px;
+  background-color: #63b5d3;
+  color: #ffffff;
+  text-align: center;
+}
+
+.intro-section h1 {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 36px);
+}
+
+.intro-section p {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .simulator {
@@ -152,7 +167,7 @@ button {
   padding: 0 15px;
   border: 0;
   border-radius: 10px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
@@ -261,7 +276,7 @@ button {
 
 .diagram-label-rail span {
   position: absolute;
-  left: 17px;
+  left: 15px;
   right: 7px;
   color: rgb(58, 58, 58);
   font-size: 11px;
@@ -645,11 +660,7 @@ button {
   }
 
   .intro-section {
-    padding: 22px 0 17px;
-  }
-
-  .introduction-card {
-    padding: 14px 16px 9px;
+    padding: 28px 17px;
   }
 
   .diagram-layout {

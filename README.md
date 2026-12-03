@@ -1,3 +1,3 @@
 # DataLeak
 
-An interactive visualization for privacy settings and data flows on Instagram
+An interactive visualization of Instagram's privacy settings & data flows

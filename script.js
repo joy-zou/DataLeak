@@ -189,7 +189,7 @@ function updateFlow() {
   updateScore();
   diagram.classList.toggle("is-running", isRunning);
   playButton.setAttribute("aria-pressed", String(isRunning));
-  playLabel.textContent = isRunning ? "Pause" : "Play";
+  playLabel.textContent = isRunning ? "PAUSE" : "PLAY";
   playButton.querySelector("svg").innerHTML = isRunning
     ? '<path d="M6.5 4.5h2.7v11H6.5zm4.3 0h2.7v11h-2.7z" />'
     : '<path d="m7 4.5 9 5.5-9 5.5z" />';
